@@ -14,6 +14,10 @@
   .repositories ul {
     grid-template-columns: repeat(2, 1fr);
   }
+  
+  .repositorios {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
 }
 
 /* Tablet portrait */
@@ -29,6 +33,10 @@
   
   .repositories ul { 
     grid-template-columns: 1fr; 
+  }
+  
+  .repositorios {
+    grid-template-columns: 1fr !important;
   }
   
   .container .profile-data .info { 

@@ -1,4 +1,4 @@
-import { fetchGitHubUser } from "./api.js";
+import { fetchGitHubUser, fetchGitHubUserRepos } from "./api.js";
 import { showLoading, showUserProfile, showError } from "./dom.js";
 
 const inputSearch = document.getElementById("input-search");
@@ -14,7 +14,8 @@ btnSearch.addEventListener("click", async () => {
     showLoading(profilesResults);
     try {
         const userData = await fetchGitHubUser(userName);
-        showUserProfile(profilesResults, userData);
+        const userRepos = await fetchGitHubUserRepos(userName);
+        showUserProfile(profilesResults, userData, userRepos);
         inputSearch.value = "";
     } catch (error) {
         console.error("Erro ao buscar o usuário:", error);

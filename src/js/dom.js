@@ -4,7 +4,27 @@ export function showLoading(container) {
     container.innerHTML = `<div class="loading">Carregando usuário...</div>`;
 }
 
-export function showUserProfile(container, userData) {
+
+
+export function showUserProfile(container, userData, userRepos) {
+
+    const repositoriesHTML = userRepos && userRepos.length > 0 ? userRepos.map(repo => `
+    <a href="${repo.html_url}" target="_blank">
+        <div class="repository-card">
+            <h3>${repo.name}</h3>
+            <div class="repository-stats">
+                <span>⭐ <strong>Stars: ${repo.stargazers_count}</strong></span>
+                <span>🍴 <strong>Forks: ${repo.forks_count}</strong></span>
+                <span>👀 <strong>Watchers: ${repo.watchers_count}</strong></span>
+                <span>💻 <strong>Language: ${repo.language || 'Não informado'}</strong></span>
+            </div>
+           
+        
+        </div>
+    </a>
+    `
+    ).join("") : `<p>Nenhum repositório encontrado.</p>`;
+
     container.innerHTML = `
         <div class="profile-card">
             <img src="${userData.avatar_url}" alt="Foto de perfil de ${userData.name}" class="profile-avatar">
@@ -21,6 +41,12 @@ export function showUserProfile(container, userData) {
             <div class="following">
                 <h4>👥 Seguindo</h4>
                 <span>${userData.following}</span>
+            </div>
+        </div>
+        <div class="profile-repositories">
+            <h2>Repositórios</h2>
+            <div class="repositorios">
+                ${repositoriesHTML}
             </div>
         </div>
     `;
